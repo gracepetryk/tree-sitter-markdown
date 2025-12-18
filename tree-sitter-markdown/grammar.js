@@ -37,7 +37,7 @@ module.exports = grammar({
             alias($._setext_heading1, $.setext_heading),
             alias($._setext_heading2, $.setext_heading),
             $.paragraph,
-            $.indented_code_block,
+            // $.indented_code_block,
             $.block_quote,
             $.thematic_break,
             $.list,
@@ -154,8 +154,8 @@ module.exports = grammar({
         // lines. The indented chunks are handeled by the external scanner.
         //
         // https://github.github.com/gfm/#indented-code-blocks
-        indented_code_block: $ => prec.right(seq($._indented_chunk, repeat(choice($._indented_chunk, $._blank_line)))),
-        _indented_chunk: $ => seq($._indented_chunk_start, repeat(choice($._line, $._newline)), $._block_close, optional($.block_continuation)),
+        // indented_code_block: $ => prec.right(seq($._indented_chunk, repeat(choice($._indented_chunk, $._blank_line)))),
+        // _indented_chunk: $ => seq($._indented_chunk_start, repeat(choice($._line, $._newline)), $._block_close, optional($.block_continuation)),
 
         // A fenced code block. Fenced code blocks are mainly handled by the external scanner. In
         // case of backtick code blocks the external scanner also checks that the info string is
@@ -584,7 +584,7 @@ module.exports = grammar({
     precedences: $ => [
         [$._setext_heading1, $._block],
         [$._setext_heading2, $._block],
-        [$.indented_code_block, $._block],
+        // [$.indented_code_block, $._block],
     ],
     conflicts: $ => [
         [$.link_reference_definition],
